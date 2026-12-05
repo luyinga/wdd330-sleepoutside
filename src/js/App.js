@@ -3,70 +3,38 @@ import { initRouter } from "./router";
 
 function Header() {
   const appTitle = createElement("h1", {
-    textContent: "Lulu Bakery",
+    textContent: "Haven & Home",
     className: "heading",
   });
 
-  // nav items
   const homeLink = createElement("a", {
     href: "#/home",
     textContent: "Home",
   });
-  const recipeLink = createElement("a", {
-    href: "#/recipes",
-    textContent: "Recipes",
+  const listingsLink = createElement("a", {
+    href: "#/listings",
+    textContent: "Listings",
   });
-  const favoriterecipesLink = createElement("a", {
-    href: "#/favoriterecipes",
-    textContent: "Favorites",
+  const favoritesLink = createElement("a", {
+    href: "#/favorites",
+    textContent: "Saved homes",
   });
 
-  const nav = createElement("nav", {}, [
-    homeLink,
-    recipeLink,
-    favoriterecipesLink,
-  ]);
+  const nav = createElement("nav", {}, [homeLink, listingsLink, favoritesLink]);
 
   return createElement("header", {}, [appTitle, nav]);
 }
 
 function Footer() {
   const copyright = createElement("span", {
-    textContent: `© ${new Date().getFullYear()} Lulu Bakery`,
+    textContent: `© ${new Date().getFullYear()} Haven & Home`,
   });
 
   const footerP = createElement("p", {
-    textContent: "All rights reserved",
-  });
-  const lastModification = createElement("p", {
-    textContent: `Last Modification: ${new Date().toLocaleString()}`,
+    textContent: "Find a home. Imagine what's possible.",
   });
 
-  const contactInfo = createElement("div", {}, [
-    createElement("p", { textContent: "Contact Us" }),
-    createElement("p", { textContent: "Phone: +27 21 123 4567" }),
-    createElement("p", { textContent: "Email: lulubakery@gmail.com" }),
-    createElement("p", {
-      textContent:
-        "Address: 38 canterbury St, District six, Cape Town, South Africa",
-    }),
-  ]);
-
-  const credit = createElement("p", {}, [
-    createElement("a", {
-      href: "https://www.themealdb.com/",
-      textContent: "Themealdb",
-      target: "_blank",
-    }),
-  ]);
-
-  return createElement("footer", {}, [
-    contactInfo,
-    credit,
-    copyright,
-    footerP,
-    lastModification,
-  ]);
+  return createElement("footer", {}, [copyright, footerP]);
 }
 
 function App() {

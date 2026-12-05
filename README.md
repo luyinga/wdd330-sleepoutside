@@ -1,24 +1,27 @@
-# BYU-Pathway Worldwide Online
+# Haven & Home
 
 ## WDD 330 - Web Frontend Development II
 
-### ⛺ SleepOutside Starter Code
+Property listings with saved homes and bundled property photos.
 
-- This repository is the start of the SleepOutside web application project for WDD 330. The repository contains branches which are checkpoints for the team and individual assignments throughout the course.
+## Run locally
 
-- <https://byui-cse.github.io/wdd330-ww-course/week01/team.html>
+1. Install Node.js 20.19+.
+2. Install dependencies with `npm ci`.
+3. Start the site with `npm run start`.
+4. Open the local URL printed by Vite.
 
-### Prerequisites
+## Listings and images
 
-- You must have Node installed to run the following commands.
-[WDD 330 Setup Environment](https://byui-cse.github.io/wdd330-ww-course/intro/)
+- Demo property listings are bundled with the app, so the listing pages do not
+  depend on an external data API or network availability.
+- Property photos are bundled under `src/images` and sourced from Pexels.
+  They display without an image API key or third-party image request at
+  runtime. These are stock photos, not AI-generated images.
+- `npm run build` creates the production frontend.
 
-### Common Workflow Commands
+## Other commands
 
-- `npm run lint` to run ESLint against your code to find errors.
-- `npm run format` to run Prettier to automatically format your code.
-- `npm run start` starts up a local server and updates on any JS or CSS/SCSS
-- `npm run build` to build final files when you are ready to turn in.
-
----
-_BYU-Pathway Worldwide improves lives through access to spiritually based, online affordable higher education. Its mission is to develop disciples of Jesus Christ who are leaders in their homes, the Church, and their communities._
+- `npm run lint` runs ESLint.
+- `npm run format` formats supported project files.
+- `npm run build` builds the production frontend.

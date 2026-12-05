@@ -1,116 +1,78 @@
+import { getProperties } from "./APIHandler";
+import { createPropertyCard, getFavoritePropertyIds } from "./PropertyCard";
 import { createElement } from "./utils";
 
-function FavoriteRecipesView() {
-  const title = createElement("h2", { textContent: "Your Favorite Recipes " });
-  const favoritesSection = createElement("div", {
-    className: "favorites-section",
+function FavoritePropertiesView() {
+  const favoritesSection = createElement("section", {
+    className: "property-grid",
   });
+  favoritesSection.appendChild(
+    createElement("p", {
+      className: "empty-message",
+      textContent: "Loading saved properties...",
+    }),
+  );
 
-  let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+  getProperties()
+    .then((properties) => {
+      favoritesSection.replaceChildren();
+      const favoriteIds = getFavoritePropertyIds();
+      const favorites = properties.filter((property) =>
+        favoriteIds.includes(property.id),
+      );
 
-  favorites.forEach((recipe) => {
-    const ingredientsList = Object.keys(recipe)
-      .filter((key) => key.startsWith("strIngredient") && recipe[key])
-      .map((key) => `${recipe[key]}: ${recipe["strMeasure" + key.slice(13)]}`)
-      .filter((ingredient) => ingredient.split(": ")[1] !== "");
+      if (favorites.length === 0) {
+        favoritesSection.appendChild(
+          createElement("p", {
+            className: "empty-message",
+            textContent:
+              "You have not saved any properties yet. Browse listings and save the ones you like.",
+          }),
+        );
+        return;
+      }
 
-    const recipeCard = createElement(
-      "div",
-      { className: "recipe-card favorite-card" },
-      [
-        createElement("h3", { textContent: recipe.strMeal }),
-        createElement("button", {
-          textContent: "X",
-          className: "remove-button",
-          onclick: () => {
-            removeFavorite(recipe.idMeal);
+      favorites.forEach((property) => {
+        let card;
+        card = createPropertyCard(property, {
+          onFavoriteChange: (isFavorite) => {
+            if (!isFavorite) {
+              card.remove();
+            }
+            if (favoritesSection.children.length === 0) {
+              favoritesSection.appendChild(
+                createElement("p", {
+                  className: "empty-message",
+                  textContent: "You have no saved properties.",
+                }),
+              );
+            }
           },
-        }),
-        createElement("img", {
-          src: recipe.strMealThumb,
-          alt: recipe.strMeal,
-        }),
-        createElement("p", {
-          textContent: "Ingredients:",
-        }),
-        createElement(
-          "ul",
-          {},
-          ingredientsList.map((ingredient) =>
-            createElement("li", { textContent: ingredient }),
-          ),
-        ),
-        createElement("p", {
-          textContent: recipe.strInstructions,
-          className: "recipe-instructions",
-        }),
-      ],
-    );
-
-    favoritesSection.appendChild(recipeCard);
-  });
-
-  if (favorites.length === 0) {
-    favoritesSection.appendChild(
-      createElement("p", {
-        textContent: "You do not have favorites recipes 😞",
-      }),
-    );
-  }
-
-  function removeFavorite(idMeal) {
-    favorites = favorites.filter((recipe) => recipe.idMeal !== idMeal);
-    localStorage.setItem("favorites", JSON.stringify(favorites));
-
-    favoritesSection.innerHTML = "";
-    favorites.forEach((recipe) => {
-      const ingredientsList = Object.keys(recipe)
-        .filter((key) => key.startsWith("strIngredient") && recipe[key])
-        .map((key) => `${recipe[key]}: ${recipe["strMeasure" + key.slice(13)]}`)
-        .filter((ingredient) => ingredient.split(": ")[1] !== "");
-
-      const recipeCard = createElement("div", { className: "recipe-card" }, [
-        createElement("h3", { textContent: recipe.strMeal }),
-        createElement("img", {
-          src: recipe.strMealThumb,
-          alt: recipe.strMeal,
-        }),
-        createElement("p", {
-          textContent: "Ingredients:",
-        }),
-        createElement(
-          "ul",
-          {},
-          ingredientsList.map((ingredient) =>
-            createElement("li", { textContent: ingredient }),
-          ),
-        ),
-        createElement("p", {
-          textContent: recipe.strInstructions,
-          className: "recipe-instructions",
-        }),
-        createElement("button", {
-          textContent: "X",
-          className: "remove-button",
-          onclick: () => {
-            removeFavorite(recipe.idMeal);
-          },
-        }),
-      ]);
-
-      favoritesSection.appendChild(recipeCard);
-    });
-
-    if (favorites.length === 0) {
+        });
+        favoritesSection.appendChild(card);
+      });
+    })
+    .catch((error) => {
       favoritesSection.appendChild(
         createElement("p", {
-          textContent: "You do not have favorites recipes 😞",
+          className: "error-message",
+          textContent: `Unable to load saved properties: ${error.message}`,
         }),
       );
-    }
-  }
+    });
 
-  return createElement("div", {}, [title, favoritesSection]);
+  return createElement("div", { className: "content-section favorites-view" }, [
+    createElement("div", { className: "section-heading" }, [
+      createElement("div", {}, [
+        createElement("p", {
+          className: "section-eyebrow",
+          textContent: "Your shortlist",
+        }),
+        createElement("h2", { textContent: "Saved properties" }),
+      ]),
+    ]),
+    favoritesSection,
+  ]);
 }
 
-export default FavoriteRecipesView;
+export default FavoritePropertiesView;

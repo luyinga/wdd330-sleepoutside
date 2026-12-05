@@ -1,57 +1,84 @@
+import { getProperties } from "./APIHandler";
+import { createPropertyCard } from "./PropertyCard";
 import { createElement } from "./utils";
-import { getFeaturedRecipes } from "./APIHandler";
-import heroImg from "../images/city7-9.webp";
 
 function HomeView() {
-  const hero = createElement("img", {
-    src: heroImg,
-    alt: "Hero Image",
-    className: "hero",
+  const featuredProperties = createElement("section", {
+    className: "property-grid",
   });
-  const title = createElement("h2", {
-    textContent: "Get to Know US",
-    className: "title-heading",
-  });
-  const intro = createElement("p", {
-    textContent:
-      "Welcome to Lulu Bakery, It all began with Charly, a 16 year old boy looking for work in a small desert town called Swakopmund. He swept the floor, made puff pastry and washed dishes under the stern guidance of the German Master Baker, until he was allowed to learn the cakes: classics like Black Forest Cake and Sacher Torte.",
-    className: "intro-paragraph",
-  });
-  const invite = createElement("p", {
-    textContent:
-      "At Lulu Bakery, we believe that baking should be accessible and rewarding—a way to bring loved ones together, one pastry at a time. Come explore, create, and share the love of baking with us!",
-    className: "intro-paragraph",
-  });
+  featuredProperties.appendChild(
+    createElement("p", {
+      className: "empty-message",
+      textContent: "Loading properties...",
+    }),
+  );
 
-  const featuredSection = createElement("div", {
-    className: "featured-section",
-  });
+  getProperties()
+    .then((properties) => {
+      featuredProperties.replaceChildren();
+      properties.slice(0, 4).forEach((property) => {
+        featuredProperties.appendChild(createPropertyCard(property));
+      });
 
-  getFeaturedRecipes().then((recipes) => {
-    // Randomly select up to 4 recipes
-    const selectedRecipes = recipes.sort(() => 0.5 - Math.random()).slice(0, 4);
-    const recipeList = selectedRecipes.map((recipe) =>
-      createElement("div", { className: "recipe-card" }, [
-        createElement("h4", { textContent: recipe.strMeal }),
-        createElement("img", { src: recipe.strMealThumb, alt: recipe.strMeal }),
-        createElement("button", {
-          textContent: "Explore More",
-          className: "explore-button",
-          onclick: () => {
-            window.location.hash = "#/recipes";
-          },
+      if (properties.length === 0) {
+        featuredProperties.appendChild(
+          createElement("p", {
+            className: "empty-message",
+            textContent: "There are no active properties right now.",
+          }),
+        );
+      }
+    })
+    .catch((error) => {
+      featuredProperties.appendChild(
+        createElement("p", {
+          className: "error-message",
+          textContent: `Unable to load properties: ${error.message}`,
         }),
-      ]),
-    );
-    featuredSection.append(...recipeList);
-  });
+      );
+    });
 
-  return createElement("div", {}, [
+  const hero = createElement("section", { className: "hero" }, [
+    createElement("p", {
+      className: "hero-eyebrow",
+      textContent: "A better way to find your next home",
+    }),
+    createElement("h2", {
+      textContent: "Find a place that feels like yours.",
+    }),
+    createElement("p", {
+      textContent:
+        "Explore active property listings, each with a photo to help you picture your next home.",
+    }),
+    createElement("a", {
+      className: "primary-link",
+      href: "#/listings",
+      textContent: "Browse properties",
+    }),
+  ]);
+  const featuredHeading = createElement("div", {
+    className: "section-heading",
+  }, [
+    createElement("div", {}, [
+      createElement("p", {
+        className: "section-eyebrow",
+        textContent: "Hand-picked for you",
+      }),
+      createElement("h2", { textContent: "Featured properties" }),
+    ]),
+    createElement("a", {
+      className: "text-link",
+      href: "#/listings",
+      textContent: "View all listings",
+    }),
+  ]);
+
+  return createElement("div", { className: "home-view" }, [
     hero,
-    title,
-    intro,
-    invite,
-    featuredSection,
+    createElement("section", { className: "content-section" }, [
+      featuredHeading,
+      featuredProperties,
+    ]),
   ]);
 }
 
