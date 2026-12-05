@@ -19,8 +19,22 @@ function Header() {
     href: "#/favorites",
     textContent: "Saved homes",
   });
+  const registerLink = createElement("a", {
+    href: "/register.html",
+    textContent: "Register",
+  });
+  const contactLink = createElement("a", {
+    href: "#/contact",
+    textContent: "Contact",
+  });
 
-  const nav = createElement("nav", {}, [homeLink, listingsLink, favoritesLink]);
+  const nav = createElement("nav", {}, [
+    homeLink,
+    listingsLink,
+    favoritesLink,
+    registerLink,
+    contactLink,
+  ]);
 
   return createElement("header", {}, [appTitle, nav]);
 }

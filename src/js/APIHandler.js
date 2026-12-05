@@ -22,7 +22,7 @@ const properties = [
   {
     id: "home-002",
     title: "Spacious Family House",
-    location: "wellington, WC",
+    location: "Wellington, WC",
     propertyType: "House",
     bedrooms: 4,
     bathrooms: 3,
@@ -33,7 +33,7 @@ const properties = [
   {
     id: "home-003",
     title: "Modern Hillside Residence",
-    location: "Mossel bay, WC",
+    location: "Mossel Bay, WC",
     propertyType: "House",
     bedrooms: 3,
     bathrooms: 3,

@@ -2,6 +2,7 @@ import { createElement } from "./utils";
 import HomeView from "./HomeView";
 import FavoritePropertiesView from "./FavoritesView.js";
 import ListingsView from "./ListingsView";
+import ContactView from "./ContactView";
 
 export function initRouter(mainView) {
   function updateView(newView) {
@@ -19,6 +20,9 @@ export function initRouter(mainView) {
         break;
       case "#/favorites":
         updateView(FavoritePropertiesView());
+        break;
+      case "#/contact":
+        updateView(ContactView());
         break;
       default:
         updateView(createElement("h3", { textContent: "404 Page Not Found" }));
