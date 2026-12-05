@@ -56,22 +56,26 @@ function HomeView() {
       textContent: "Browse properties",
     }),
   ]);
-  const featuredHeading = createElement("div", {
-    className: "section-heading",
-  }, [
-    createElement("div", {}, [
-      createElement("p", {
-        className: "section-eyebrow",
-        textContent: "Hand-picked for you",
+  const featuredHeading = createElement(
+    "div",
+    {
+      className: "section-heading",
+    },
+    [
+      createElement("div", {}, [
+        createElement("p", {
+          className: "section-eyebrow",
+          textContent: "Hand-picked for you",
+        }),
+        createElement("h2", { textContent: "Featured properties" }),
+      ]),
+      createElement("a", {
+        className: "text-link",
+        href: "#/listings",
+        textContent: "View all listings",
       }),
-      createElement("h2", { textContent: "Featured properties" }),
-    ]),
-    createElement("a", {
-      className: "text-link",
-      href: "#/listings",
-      textContent: "View all listings",
-    }),
-  ]);
+    ],
+  );
 
   return createElement("div", { className: "home-view" }, [
     hero,

@@ -81,25 +81,29 @@ function ContactView() {
     status.textContent = "Opening your email app...";
   });
 
-  return createElement("section", { className: "content-section contact-view" }, [
-    createElement("div", { className: "contact-intro" }, [
-      createElement("p", {
-        className: "section-eyebrow",
-        textContent: "We're here to help",
-      }),
-      createElement("h2", { textContent: "Contact us" }),
-      createElement("p", {
-        textContent:
-          "Ask us about a property, arrange a viewing, or send a general question.",
-      }),
-      createElement("p", {
-        className: "contact-setup-note",
-        textContent:
-          "The contact form will open your email app once a public contact address is configured.",
-      }),
-    ]),
-    form,
-  ]);
+  return createElement(
+    "section",
+    { className: "content-section contact-view" },
+    [
+      createElement("div", { className: "contact-intro" }, [
+        createElement("p", {
+          className: "section-eyebrow",
+          textContent: "We're here to help",
+        }),
+        createElement("h2", { textContent: "Contact us" }),
+        createElement("p", {
+          textContent:
+            "Ask us about a property, arrange a viewing, or send a general question.",
+        }),
+        createElement("p", {
+          className: "contact-setup-note",
+          textContent:
+            "The contact form will open your email app once a public contact address is configured.",
+        }),
+      ]),
+      form,
+    ],
+  );
 }
 
 export default ContactView;

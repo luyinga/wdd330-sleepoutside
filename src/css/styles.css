@@ -75,8 +75,11 @@ main {
 .hero {
   padding: 92px max(24px, calc((100% - 1180px) / 2)) 96px;
   color: #fff;
-  background:
-    radial-gradient(ellipse at 82% 25%, rgb(183 202 175 / 30%), transparent 32%),
+  background: radial-gradient(
+      ellipse at 82% 25%,
+      rgb(183 202 175 / 30%),
+      transparent 32%
+    ),
     linear-gradient(115deg, #193e36 0%, #245649 62%, #547c68 100%);
 }
 
@@ -248,8 +251,7 @@ main {
   min-height: 205px;
   place-items: center;
   overflow: hidden;
-  background:
-    linear-gradient(135deg, rgb(36 86 73 / 7%), rgb(36 86 73 / 15%)),
+  background: linear-gradient(135deg, rgb(36 86 73 / 7%), rgb(36 86 73 / 15%)),
     #e8eee9;
 }
 

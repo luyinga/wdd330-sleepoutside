@@ -38,10 +38,7 @@ function formatFeature(value, label) {
   return `${value} ${value === 1 ? singularLabel : label}`;
 }
 
-export function createPropertyCard(
-  property,
-  { onFavoriteChange } = {},
-) {
+export function createPropertyCard(property, { onFavoriteChange } = {}) {
   const isInitiallyFavorite = getFavoritePropertyIds().includes(property.id);
   const imageArea = createElement("div", { className: "property-image-area" }, [
     createElement("img", {
