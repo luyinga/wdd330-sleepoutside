@@ -13,8 +13,9 @@ Property listings with saved homes and bundled property photos.
 
 ## Listings and images
 
-- Demo property listings are bundled with the app, so the listing pages do not
-  depend on an external data API or network availability.
+- Listings are retrieved directly from the public
+  `databasesample.com/mock/property-listings/listings` endpoint. No API key is
+  required; a network connection is needed to load listings.
 - Property photos are bundled under `src/images` and sourced from Pexels.
   They display without an image API key or third-party image request at
   runtime. These are stock photos, not AI-generated images.

@@ -79,7 +79,9 @@ export function createPropertyCard(property, { onFavoriteChange } = {}) {
         createElement("div", {}, [
           createElement("p", {
             className: "property-type",
-            textContent: `${property.propertyType} | Listing #${property.id}`,
+            textContent: `${property.propertyType} | Listing #${property.id}${
+              property.status ? ` | ${property.status}` : ""
+            }`,
           }),
           createElement("h3", { textContent: property.title }),
         ]),
